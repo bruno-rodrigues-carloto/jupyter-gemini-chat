@@ -4,13 +4,13 @@ Chat flutuante do Gemini para Jupyter Notebook / JupyterLab que lê automaticame
 
 ## Instalação
 
-```bash 
+```bash
 pip install git+[https://github.com/SEU_USUARIO/jupyter-gemini-chat.git](https://github.com/SEU_USUARIO/jupyter-gemini-chat.git)
 ```
 
 ## Como usar
 
-É preciso que você faça/tenha conta no Google AI Studio e use a chave definida para você.
+É preciso que você tenha uma conta no [Google AI Studio](https://aistudio.google.com/) e utilize a sua própria chave de API gratuita.
 
 ```python
 from gemini_chat import iniciar_chat
@@ -18,3 +18,14 @@ from gemini_chat import iniciar_chat
 iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO")
 ```
 
+### Detecção automática do notebook
+
+Você **não precisa informar o nome do notebook**: por padrão, o chat detecta automaticamente o arquivo `.ipynb` modificado mais recentemente na pasta atual.
+
+Caso tenha vários notebooks na mesma pasta e queira escolher um específico, passe o parâmetro `notebook`:
+
+```python
+iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO", notebook="meu_notebook.ipynb")
+```
+
+> **Dica:** lembre de apertar `Ctrl+S` após executar novas células ou gerar novos gráficos para que o chat leia a versão mais recente do arquivo `.ipynb`.
