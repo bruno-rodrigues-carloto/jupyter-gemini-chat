@@ -1,6 +1,8 @@
 # jupyter-gemini-chat
 
-Chat flutuante do Gemini para Jupyter Notebook / JupyterLab que lê automaticamente código, tabelas, erros e gráficos PNG do seu notebook.
+Pensando em quem gosta de ter o Jupyter localmente para estudar dados e analytics, construí uma biblioteca que ativa um Chat flutuante do Gemini que lê automaticamente código, tabelas, erros e gráficos PNG do seu notebook, para ter um assistente auxiliando em insights, análises, orientações e ensinos sem precisar abrir uma aba com GPT, Gemini, Claude etc.
+
+Então, o foco é para Jupyter/Notebook que roda localmente, não em nuvem.
 
 ## Instalação
 
