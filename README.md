@@ -12,7 +12,9 @@ pip install git+[https://github.com/SEU_USUARIO/jupyter-gemini-chat.git](https:/
 
 É preciso que você faça/tenha conta no Google AI Studio e use a chave definida para você.
 
-## Código
+```python
 from gemini_chat import iniciar_chat
+
 iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO")
+```
 
