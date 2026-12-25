@@ -9,6 +9,8 @@ from google.genai import types
 from IPython.display import HTML, display
 
 _gem_server = None
+_gem_client = None
+_gem_chat = None
 
 
 def _encontrar_notebook(notebook_path=None):
@@ -73,7 +75,7 @@ def iniciar_chat(
     max_imagens=3,
 ):
     """Ativa o chat flutuante do Gemini no Jupyter com leitura automática do notebook."""
-    global _gem_server
+    global _gem_server, _gem_client, _gem_chat
 
     chave = api_key or os.getenv("GEMINI_API_KEY")
     if not chave:
@@ -83,8 +85,8 @@ def iniciar_chat(
         )
 
     nb_path = _encontrar_notebook(notebook)
-    client = genai.Client(api_key=chave)
-    chat = client.chats.create(
+    _gem_client = genai.Client(api_key=chave)
+    _gem_chat = _gem_client.chats.create(
         model=model,
         config=types.GenerateContentConfig(
             system_instruction=(
@@ -122,7 +124,7 @@ def iniciar_chat(
             partes.extend(imgs)
 
             try:
-                resp = chat.send_message(partes).text
+                resp = _gem_chat.send_message(partes).text
             except Exception as e:
                 resp = f"Erro na API: {e}"
 
