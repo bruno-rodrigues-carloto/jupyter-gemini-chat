@@ -4,11 +4,9 @@ Chat flutuante do Gemini para Jupyter Notebook / JupyterLab que lê automaticame
 
 ## Instalação
 
-```bash
-pip install git+[https://github.com/SEU_USUARIO/jupyter-gemini-chat.git](https://github.com/SEU_USUARIO/jupyter-gemini-chat.git)
-´´´
-## Como usar
+```bash pip install git+[https://github.com/SEU_USUARIO/jupyter-gemini-chat.git](https://github.com/SEU_USUARIO/jupyter-gemini-chat.git)
 
+## Como usar
 
 É preciso que você faça/tenha conta no Google AI Studio e use a chave definida para você.
 
