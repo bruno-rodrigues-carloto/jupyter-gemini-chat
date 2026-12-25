@@ -39,3 +39,19 @@ iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO", notebook="meu_notebook.ipy
 ```
 
 > **Dica:** lembre de apertar `Ctrl+S` após executar novas células ou gerar novos gráficos para que o chat leia a versão mais recente do arquivo `.ipynb`.
+
+## Parâmetros opcionais
+
+| Parâmetro | Padrão | Descrição |
+| :--- | :--- | :--- |
+| `api_key` | `GEMINI_API_KEY` (env) | Sua chave de API do Google AI Studio |
+| `notebook` | `None` (automático) | Caminho de um `.ipynb` específico |
+| `model` | `"gemini-3.5-flash-lite"` | Modelo do Gemini utilizado |
+| `max_celulas` | `15` | Quantidade de células recentes enviadas como contexto |
+| `max_imagens` | `3` | Quantidade de gráficos PNG recentes enviados |
+
+Exemplo para economizar cota da API em notebooks muito longos:
+
+```python
+iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO", max_celulas=5, max_imagens=1)
+```
