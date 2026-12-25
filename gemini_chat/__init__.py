@@ -1,3 +1,6 @@
-from .chat import iniciar_chat
+"""Chat flutuante do Gemini para Jupyter Notebook."""
 
-__all__ = ["iniciar_chat"]
+from .assistant import iniciar_chat, parar_chat
+
+__version__ = "0.2.0"
+__all__ = ["iniciar_chat", "parar_chat", "__version__"]
