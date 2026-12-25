@@ -5,7 +5,8 @@ Chat flutuante do Gemini para Jupyter Notebook / JupyterLab que lê automaticame
 ## Instalação
 
 ```bash
-pip install git+[https://github.com/bruno-rodrigues-carloto/jupyter-gemini-chat.git](https://github.com/bruno-rodrigues-carloto/jupyter-gemini-chat.git)
+%pip install git+https://github.com/bruno-rodrigues-carloto/jupyter-gemini-chat.git
+
 ```
 
 ## Como usar
