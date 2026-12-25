@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jupyter-gemini-chat"
+version = "0.1.0"
+description = "Chat flutuante do Gemini para Jupyter com leitura automática de código e gráficos"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "google-genai",
+    "ipython",
+]
