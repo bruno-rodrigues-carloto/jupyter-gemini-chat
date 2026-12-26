@@ -64,11 +64,65 @@ parar_chat()
 
 ## Comandos e marcações
 
-| O que escrever | Onde | O que faz |
-|---|---|---|
-| `/lembrar sua anotação` | no chat | grava a anotação na memória do estudo |
-| `# fixar` | em uma célula de código | dá à célula a maior prioridade no contexto |
-| `célula 3` ou `células 5 a 8` | na pergunta | prioriza as células citadas |
+### `/lembrar`: guardar uma anotação
+
+**Onde:** na caixa de texto do chat.
+
+```text
+/lembrar a variável-alvo é Attrition_Flag
+```
+
+O chat responde `Anotado em meu_notebook_memoria.md.` sem chamar o Gemini. A anotação passa a ser enviada junto com as próximas perguntas, mesmo depois de reiniciar o kernel:
+
+```text
+Qual é a variável-alvo?
+```
+
+Escreva o texto na mesma linha, depois de um espaço. Para corrigir ou apagar, edite o arquivo `_memoria.md`.
+
+### `# fixar`: priorizar uma célula
+
+**Onde:** em qualquer linha de uma célula do notebook.
+
+```python
+# fixar
+META_INADIMPLENCIA = 0.06
+base = pd.read_csv("dados.csv")
+```
+
+Use em definições importantes, como carga dos dados, metas e funções. Só faz diferença quando o notebook não cabe inteiro no limite. Salve o notebook depois de marcar.
+
+### Citar células na pergunta
+
+**Onde:** na caixa de texto do chat.
+
+```text
+Explique a célula 3
+Compare as células 5 a 8
+Revise as células 2, 4 e 7
+```
+
+O número é a **posição da célula no notebook**, começando em 1 e contando também as de Markdown. Não é o número de execução `In [ ]`.
+
+### Citar variáveis e funções
+
+Escreva o nome exatamente como está no código, respeitando maiúsculas e minúsculas:
+
+```text
+Como o df_clientes foi tratado?
+```
+
+A célula que cria `df_clientes` ganha prioridade.
+
+### Conferir o que foi enviado
+
+Cada resposta termina com uma linha como esta:
+
+```text
+Contexto: células 1–3, 8 (de 20).
+```
+
+Se uma célula importante ficou de fora, cite-a na pergunta, use `# fixar` ou aumente `max_caracteres`.
 
 ## Como o contexto é escolhido
 
