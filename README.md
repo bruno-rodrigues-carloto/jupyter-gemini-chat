@@ -49,7 +49,7 @@ Também é possível configurar o modelo e o tamanho do contexto:
 ```python
 iniciar_chat(
     notebook="meu_notebook.ipynb",
-    model="gemini-4-hydrogen",
+    model="gemini-3.5-flash-lite",
     max_celulas=100,
     max_imagens=2,
     max_caracteres=600_000,
@@ -68,7 +68,7 @@ parar_chat()
 |---|---|---|
 | `api_key` | `GEMINI_API_KEY` ou prompt | Chave da API |
 | `notebook` | `None` | Notebook `.ipynb`; se omitido, escolhe o `.ipynb` mais recentemente modificado na pasta atual |
-| `model` | `gemini-4-hydrogen` | Identificador do modelo Gemini; escolha um modelo habilitado no seu projeto Google |
+| `model` | `gemini-3.5-flash-lite` | Identificador do modelo Gemini; escolha um modelo habilitado no seu projeto Google |
 | `max_celulas` | `50` | Número máximo de células recentes no contexto (até 500) |
 | `max_caracteres` | `400000` | Limite de texto do contexto; as células mais antigas saem primeiro |
 | `max_imagens` | `3` | Número máximo de gráficos PNG recentes |
