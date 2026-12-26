@@ -2,5 +2,5 @@
 
 from .chat import iniciar_chat, parar_chat
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 __all__ = ["iniciar_chat", "parar_chat", "__version__"]
