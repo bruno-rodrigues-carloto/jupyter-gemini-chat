@@ -380,7 +380,7 @@ def _resumir_antigas(cliente, model, historico, memoria):
 def iniciar_chat(
     api_key: str | None = None,
     notebook: str | os.PathLike | None = None,
-    model: str = "gemini-4-hydrogen",
+    model: str = "gemini-3.5-flash-lite",
     max_celulas: int = MAX_CELLS,
     max_imagens: int = 3,
     incluir_imagens: bool = True,
