@@ -271,13 +271,22 @@ def _criar_html(porta: int, token: str, incluir_imagens: bool) -> str:
 (() => {{
   const endpoint = {endpoint_js};
   const token = {token_js};
-  // Remove janelas de execuções anteriores e da primeira versão da biblioteca.
-  const root = document.querySelector('#jgchat-root[data-porta="{porta}"]');
-  if (root) document.querySelectorAll("#jgchat-root, #gem-btn, #gem-box").forEach(
+  const todas = [...document.querySelectorAll('#jgchat-root[data-porta="{porta}"]')];
+  const ativa = todas.find(el => el.dataset.initialized === "1");
+  // Se o Jupyter redesenhar a saída, mantém a janela já aberta.
+  if (ativa) {{
+    todas.forEach(el => {{ if (el !== ativa) el.remove(); }});
+    return;
+  }}
+  const root = todas[0];
+  if (!root) return;
+  root.dataset.initialized = "1";
+  // Remove janelas antigas e tira a nova da célula: o Jupyter esconde
+  // as saídas que estão longe da área visível.
+  document.querySelectorAll("#jgchat-root, #gem-btn, #gem-box").forEach(
     el => {{ if (el !== root) el.remove(); }}
   );
-  if (!root || root.dataset.initialized === "1") return;
-  root.dataset.initialized = "1";
+  document.body.appendChild(root);
 
   const panel = root.querySelector("#jgchat-panel");
   const messages = root.querySelector("#jgchat-messages");
@@ -437,7 +446,7 @@ def iniciar_chat(
     lock = threading.Lock()
 
     class LocalHandler(BaseHTTPRequestHandler):
-        server_version = "JupyterGeminiChat/0.4.2"
+        server_version = "JupyterGeminiChat/0.4.3"
         sys_version = ""
 
         def log_message(self, fmt, *args):
@@ -597,6 +606,12 @@ def parar_chat():
 
     servidor = _ACTIVE_SERVER
     if servidor is not None:
+        # A janela está fora da célula, então precisa ser removida aqui.
+        display(HTML(
+            "<script>document.querySelectorAll("
+            f"'#jgchat-root[data-porta=\"{servidor.server_port}\"]'"
+            ").forEach(el => el.remove());</script>"
+        ))
         servidor.shutdown()
         servidor.server_close()
 
