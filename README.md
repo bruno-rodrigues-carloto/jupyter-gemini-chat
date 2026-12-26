@@ -2,6 +2,10 @@
 
 Chat flutuante do Gemini para Jupyter Notebook local, com leitura de código, saídas textuais e gráficos PNG recentes.
 
+> **⚠️ Projeto para estudo. Não use em ambiente corporativo. Não coloque dados sensíveis.**
+>
+> Ao enviar uma pergunta, o código, as saídas e os gráficos do notebook são enviados ao Google. **Não coloque dados sensíveis, pessoais, de clientes, senhas ou chaves no notebook.** O mascaramento de segredos cobre apenas alguns padrões suficientes para estudo com dados Kaggle por exemplo. No plano gratuito da API Gemini, o conteúdo pode ser usado pelo Google e lido por revisores humanos; consulte os [termos](https://ai.google.dev/gemini-api/terms).
+
 ## Requisitos
 
 - Python 3.10 ou superior
@@ -46,8 +50,9 @@ Também é possível configurar o modelo e o tamanho do contexto:
 iniciar_chat(
     notebook="meu_notebook.ipynb",
     model="gemini-4-hydrogen",
-    max_celulas=10,
+    max_celulas=100,
     max_imagens=2,
+    max_caracteres=600_000,
 )
 ```
 
@@ -64,17 +69,18 @@ parar_chat()
 | `api_key` | `GEMINI_API_KEY` ou prompt | Chave da API |
 | `notebook` | `None` | Notebook `.ipynb`; se omitido, escolhe o `.ipynb` mais recentemente modificado na pasta atual |
 | `model` | `gemini-4-hydrogen` | Identificador do modelo Gemini; escolha um modelo habilitado no seu projeto Google |
-| `max_celulas` | `15` | Número máximo de células recentes incluídas no contexto |
+| `max_celulas` | `50` | Número máximo de células recentes no contexto (até 500) |
+| `max_caracteres` | `400000` | Limite de texto do contexto; as células mais antigas saem primeiro |
 | `max_imagens` | `3` | Número máximo de gráficos PNG recentes |
 | `incluir_imagens` | `True` | Habilita a opção de enviar gráficos PNG |
 
 ## Cuidados de segurança e privacidade
 
-O envio do conteúdo do notebook é realizado conforme a interação do usuário com o assistente. Por isso, evite compartilhar informações confidenciais ou dados sensíveis.
+Esta biblioteca é um projeto de estudo, sem garantias para uso corporativo. Revise o notebook antes de perguntar e desmarque "Incluir gráficos PNG recentes" se não quiser enviar imagens.
 
 ## Limitações
 
-A detecção automática escolhe o arquivo `.ipynb` mais recentemente modificado na pasta atual. Salve o notebook antes de consultar para que as alterações mais recentes estejam no arquivo. O contexto é limitado e pode não conter todas as células.
+A detecção automática escolhe o `.ipynb` modificado mais recentemente na pasta atual; prefira informar `notebook`. Salve o notebook antes de consultar. Cada célula e cada saída têm limite de 20.000 caracteres. Contextos maiores consomem mais tokens e cota. O histórico guarda as últimas 10 perguntas e respostas.
 
 ## Licença
 
