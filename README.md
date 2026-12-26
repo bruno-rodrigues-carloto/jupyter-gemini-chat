@@ -62,6 +62,22 @@ Encerre o servidor local:
 parar_chat()
 ```
 
+## Comandos e marcações
+
+| O que escrever | Onde | O que faz |
+|---|---|---|
+| `/lembrar sua anotação` | no chat | grava a anotação na memória do estudo |
+| `# fixar` | em uma célula de código | dá à célula a maior prioridade no contexto |
+| `célula 3` ou `células 5 a 8` | na pergunta | prioriza as células citadas |
+
+## Como o contexto é escolhido
+
+O `contexto.py` relê o notebook salvo a cada pergunta. Se couber no limite, envia todas as células. Se não, prioriza células fixadas, citadas, que criam variáveis citadas, com erro, parecidas com a pergunta e recentes, junto com aquelas das quais dependem. Um mapa do notebook também é enviado. A resposta mostra quais células foram usadas.
+
+## Memória do estudo
+
+A memória fica em `<notebook>_memoria.md`, na pasta do notebook. Ela recebe as anotações feitas com `/lembrar` e, quando a conversa passa de 10 perguntas, um resumo das mais antigas. Pode ser editada ou apagada. São enviados ao Google os últimos 12 mil caracteres. Adicione `*_memoria.md` ao `.gitignore`.
+
 ## Parâmetros
 
 | Parâmetro | Padrão | Descrição |
@@ -69,8 +85,8 @@ parar_chat()
 | `api_key` | `GEMINI_API_KEY` ou prompt | Chave da API |
 | `notebook` | `None` | Notebook `.ipynb`; se omitido, escolhe o `.ipynb` mais recentemente modificado na pasta atual |
 | `model` | `gemini-3.5-flash-lite` | Identificador do modelo Gemini; escolha um modelo habilitado no seu projeto Google |
-| `max_celulas` | `50` | Número máximo de células recentes no contexto (até 500) |
-| `max_caracteres` | `400000` | Limite de texto do contexto; as células mais antigas saem primeiro |
+| `max_celulas` | `500` | Número máximo de células enviadas na íntegra |
+| `max_caracteres` | `400000` | Limite de texto do contexto; as células menos relevantes ficam de fora |
 | `max_imagens` | `3` | Número máximo de gráficos PNG recentes |
 | `incluir_imagens` | `True` | Habilita a opção de enviar gráficos PNG |
 
@@ -80,7 +96,7 @@ Esta biblioteca é um projeto de estudo, sem garantias para uso corporativo. Rev
 
 ## Limitações
 
-A detecção automática escolhe o `.ipynb` modificado mais recentemente na pasta atual; prefira informar `notebook`. Salve o notebook antes de consultar. Cada célula e cada saída têm limite de 20.000 caracteres. Contextos maiores consomem mais tokens e cota. O histórico guarda as últimas 10 perguntas e respostas.
+A detecção automática escolhe o `.ipynb` modificado mais recentemente na pasta atual; prefira informar `notebook`. Salve o notebook antes de consultar. Cada célula e cada saída têm limite de 20.000 caracteres. Contextos maiores consomem mais tokens e cota. Acima de 10 perguntas, as mais antigas são resumidas na memória. Para fechar a janela do chat, use `parar_chat()`.
 
 ## Licença
 
