@@ -1,57 +1,81 @@
 # jupyter-gemini-chat
 
-Pensando em quem gosta de ter o Jupyter localmente para estudar dados e analytics, construí uma biblioteca que ativa um Chat flutuante do Gemini que lê automaticamente código, tabelas, erros e gráficos PNG do seu notebook, para ter um assistente auxiliando em insights, análises, orientações e ensinos sem precisar abrir uma aba com GPT, Gemini, Claude etc.
+Chat flutuante do Gemini para Jupyter Notebook local, com leitura de código, saídas textuais e gráficos PNG recentes.
 
-Então, o foco é para Jupyter/Notebook que roda localmente, não em nuvem.
+## Requisitos
+
+- Python 3.10 ou superior
+- Jupyter Notebook ou JupyterLab executado localmente
+- Chave de API do Google AI Studio
 
 ## Instalação
 
-**Com Git instalado:**
+Com Git:
+
 ```bash
-pip install git+https://github.com/bruno-rodrigues-carloto/jupyter-gemini-chat.git
+%pip install git+https://github.com/bruno-rodrigues-carloto/jupyter-gemini-chat.git
 ```
 
-**Sem Git instalado (via `.zip`):**
+Sem Git, usando o ZIP:
+
 ```bash
-pip install https://github.com/bruno-rodrigues-carloto/jupyter-gemini-chat/archive/refs/heads/main.zip
+%pip install https://github.com/bruno-rodrigues-carloto/jupyter-gemini-chat/archive/refs/heads/main.zip
 ```
 
-> **Dica:** se for instalar dentro de uma célula do Jupyter, adicione `%` na frente do comando (ex.: `%pip install ...`).
+O `pip` instala automaticamente as dependências declaradas no `pyproject.toml`.
 
-## Como usar
+## Uso
 
-É preciso que você tenha uma conta no [Google AI Studio](https://aistudio.google.com/) e utilize a sua própria chave de API gratuita.
+Prefira configurar a chave em uma variável de ambiente chamada `GEMINI_API_KEY`. Alternativamente, omita `api_key` e a biblioteca solicitará a chave com entrada oculta.
 
 ```python
-from gemini_chat import iniciar_chat
+from gemini_chat import iniciar_chat, parar_chat
 
-iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO")
+iniciar_chat()
 ```
 
-### Detecção automática do notebook
-
-Você **não precisa informar o nome do notebook**: por padrão, o chat detecta automaticamente o arquivo `.ipynb` modificado mais recentemente na pasta atual.
-
-Caso tenha vários notebooks na mesma pasta e queira escolher um específico, passe o parâmetro `notebook`:
+Ou indique um notebook específico:
 
 ```python
-iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO", notebook="meu_notebook.ipynb")
+iniciar_chat(notebook="meu_notebook.ipynb")
 ```
 
-> **Dica:** lembre de apertar `Ctrl+S` após executar novas células ou gerar novos gráficos para que o chat leia a versão mais recente do arquivo `.ipynb`.
+Também é possível configurar o modelo e o tamanho do contexto:
 
-## Parâmetros opcionais
+```python
+iniciar_chat(
+    notebook="meu_notebook.ipynb",
+    model="gemini-4-hydrogen",
+    max_celulas=10,
+    max_imagens=2,
+)
+```
+
+Encerre o servidor local:
+
+```python
+parar_chat()
+```
+
+## Parâmetros
 
 | Parâmetro | Padrão | Descrição |
-| :--- | :--- | :--- |
-| `api_key` | `GEMINI_API_KEY` (env) | Sua chave de API do Google AI Studio |
-| `notebook` | `None` (automático) | Caminho de um `.ipynb` específico |
-| `model` | `"gemini-3.5-flash-lite"` | Modelo do Gemini utilizado |
-| `max_celulas` | `15` | Quantidade de células recentes enviadas como contexto |
-| `max_imagens` | `3` | Quantidade de gráficos PNG recentes enviados |
+|---|---|---|
+| `api_key` | `GEMINI_API_KEY` ou prompt | Chave da API |
+| `notebook` | `None` | Notebook `.ipynb`; se omitido, escolhe o `.ipynb` mais recentemente modificado na pasta atual |
+| `model` | `gemini-4-hydrogen` | Identificador do modelo Gemini; escolha um modelo habilitado no seu projeto Google |
+| `max_celulas` | `15` | Número máximo de células recentes incluídas no contexto |
+| `max_imagens` | `3` | Número máximo de gráficos PNG recentes |
+| `incluir_imagens` | `True` | Habilita a opção de enviar gráficos PNG |
 
-Exemplo para economizar cota da API em notebooks muito longos:
+## Cuidados de segurança e privacidade
 
-```python
-iniciar_chat(api_key="SUA_CHAVE_DO_GOOGLE_AI_STUDIO", max_celulas=5, max_imagens=1)
-```
+O envio do conteúdo do notebook é realizado conforme a interação do usuário com o assistente. Por isso, evite compartilhar informações confidenciais ou dados sensíveis.
+
+## Limitações
+
+A detecção automática escolhe o arquivo `.ipynb` mais recentemente modificado na pasta atual. Salve o notebook antes de consultar para que as alterações mais recentes estejam no arquivo. O contexto é limitado e pode não conter todas as células.
+
+## Licença
+
+MIT. Consulte o arquivo `LICENSE`.
