@@ -192,19 +192,19 @@ def _criar_html(porta: int, token: str, incluir_imagens: bool) -> str:
     imagens_checked = "checked" if incluir_imagens else ""
 
     return f"""
-<div id="jgchat-root" style="position:fixed;right:22px;bottom:22px;z-index:2147483000;font-family:Arial,sans-serif">
+<div id="jgchat-root" data-porta="{porta}" data-lm-suppress-shortcuts="true" style="position:fixed;right:22px;bottom:22px;z-index:2147483000;font-family:Arial,sans-serif">
   <button id="jgchat-toggle" style="background:#1a73e8;color:white;border:0;border-radius:24px;padding:12px 18px;cursor:pointer;box-shadow:0 3px 12px #0003">Gemini Chat</button>
-  <section id="jgchat-panel" style="display:none;width:min(390px,calc(100vw - 36px));height:520px;max-height:75vh;background:white;color:#222;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 30px #0004;overflow:hidden">
-    <header style="display:flex;align-items:center;justify-content:space-between;padding:12px;background:#1a73e8;color:white">
+  <section id="jgchat-panel" style="display:none;flex-direction:column;width:min(390px,calc(100vw - 36px));height:520px;max-height:75vh;background:white;color:#222;border:1px solid #ddd;border-radius:12px;box-shadow:0 8px 30px #0004;overflow:hidden">
+    <header style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:12px;background:#1a73e8;color:white">
       <strong>Jupyter Gemini Chat</strong>
       <button id="jgchat-close" aria-label="Fechar" style="background:transparent;color:white;border:0;font-size:20px;cursor:pointer">×</button>
     </header>
-    <div style="padding:8px 12px;font-size:12px;color:#555;border-bottom:1px solid #eee">
+    <div style="flex:none;padding:8px 12px;font-size:12px;color:#555;border-bottom:1px solid #eee">
       <label><input id="jgchat-images" type="checkbox" {imagens_checked}> Incluir gráficos PNG recentes</label>
       <span id="jgchat-status" style="display:block;margin-top:4px">Pronto. O contexto do notebook será enviado ao Google.</span>
     </div>
-    <div id="jgchat-messages" style="height:calc(100% - 150px);overflow:auto;padding:12px;background:#fafafa"></div>
-    <form id="jgchat-form" style="display:flex;gap:6px;padding:10px;border-top:1px solid #eee">
+    <div id="jgchat-messages" style="flex:1;min-height:0;overflow:auto;padding:12px;background:#fafafa"></div>
+    <form id="jgchat-form" style="flex:none;display:flex;gap:6px;padding:10px;border-top:1px solid #eee">
       <input id="jgchat-input" autocomplete="off" placeholder="Pergunte sobre seu notebook..." style="min-width:0;flex:1;padding:10px;border:1px solid #ccc;border-radius:8px">
       <button id="jgchat-send" type="submit" style="background:#1a73e8;color:white;border:0;border-radius:8px;padding:0 14px">Enviar</button>
     </form>
@@ -214,7 +214,11 @@ def _criar_html(porta: int, token: str, incluir_imagens: bool) -> str:
 (() => {{
   const endpoint = {endpoint_js};
   const token = {token_js};
-  const root = document.getElementById("jgchat-root");
+  // Remove janelas de execuções anteriores e da primeira versão da biblioteca.
+  const root = document.querySelector('#jgchat-root[data-porta="{porta}"]');
+  if (root) document.querySelectorAll("#jgchat-root, #gem-btn, #gem-box").forEach(
+    el => {{ if (el !== root) el.remove(); }}
+  );
   if (!root || root.dataset.initialized === "1") return;
   root.dataset.initialized = "1";
 
@@ -225,8 +229,20 @@ def _criar_html(porta: int, token: str, incluir_imagens: bool) -> str:
   const send = root.querySelector("#jgchat-send");
   const images = root.querySelector("#jgchat-images");
 
-  root.querySelector("#jgchat-toggle").onclick = () => panel.style.display = "block";
-  root.querySelector("#jgchat-close").onclick = () => panel.style.display = "none";
+  const toggle = root.querySelector("#jgchat-toggle");
+  // Impede que o Jupyter trate o que é digitado como atalho.
+  ["keydown", "keypress", "keyup"].forEach(
+    tipo => root.addEventListener(tipo, event => event.stopPropagation())
+  );
+  toggle.onclick = () => {{
+    panel.style.display = "flex";
+    toggle.style.display = "none";
+    input.focus();
+  }};
+  root.querySelector("#jgchat-close").onclick = () => {{
+    panel.style.display = "none";
+    toggle.style.display = "";
+  }};
 
   function addMessage(role, text) {{
     const item = document.createElement("div");
@@ -354,7 +370,7 @@ def iniciar_chat(
     lock = threading.Lock()
 
     class LocalHandler(BaseHTTPRequestHandler):
-        server_version = "JupyterGeminiChat/0.4"
+        server_version = "JupyterGeminiChat/0.4.1"
         sys_version = ""
 
         def log_message(self, fmt, *args):
